@@ -1,0 +1,77 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "world 3",
+   LoadingTitle = "Cargando Script...",
+   LoadingSubtitle = "by sebx",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "World3Config",
+      FileName = "Configuracion"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "noinvite",
+      RememberJoins = true
+   },
+   KeySystem = true,
+   KeySettings = {
+      Title = "Sistema de Verificación",
+      Subtitle = "Se requiere llave para ingresar",
+      Note = "Ingresa la contraseña correcta para continuar",
+      FileName = "World3Key",
+      SaveKey = false,
+      GrabKeyFromUrl = "",
+      Key = {"newworld3"}
+   }
+})
+
+-- PESTAÑA DE TELETRANSPORTE
+local TeleportTab = Window:CreateTab("Teleport ⚡", 4483362458)
+
+TeleportTab:CreateSection("Teletransporte Infinito")
+
+-- Toggle activable/desactivable continuo
+TeleportTab:CreateToggle({
+   Name = "Fijar Posición en Etapa",
+   CurrentValue = false,
+   Flag = "AutoTPToggle",
+   Callback = function(Value)
+      _G.AutoTeleportLoop = Value
+      
+      -- Si se activa, empieza el bucle que te mantiene en las coordenadas sin parar
+      task.spawn(function()
+         while _G.AutoTeleportLoop do
+            local Player = game.Players.LocalPlayer
+            if Player and Player.Character and Player.Character:FindFirstChild("HumanoidRootPart") then
+               -- Coordenadas de Screenshot_2026-06-27-18-18-30-362_com.roblox.client.jpg
+               Player.Character.HumanoidRootPart.CFrame = CFrame.new(-1482.3, -59.7, -517.3)
+            end
+            task.wait(0.05) -- Se ejecuta extremadamente rápido para que no te puedas mover de ahí
+         end
+      end)
+
+      if Value then
+         Rayfield:Notify({
+            Title = "Auto-TP Activado",
+            Content = "Te mantendrás en la posición de forma infinita.",
+            Duration = 3,
+            Image = 4483362458,
+         })
+      else
+         Rayfield:Notify({
+            Title = "Auto-TP Desactivado",
+            Content = "Ya podés moverte libremente.",
+            Duration = 3,
+            Image = 4483362458,
+         })
+      end
+   end,
+})
+
+Rayfield:Notify({
+   Title = "¡world 3 Cargado!",
+   Content = "Interfaz lista para usar.",
+   Duration = 5,
+   Image = 4483362458,
+})
